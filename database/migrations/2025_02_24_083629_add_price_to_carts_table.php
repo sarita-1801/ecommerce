@@ -12,7 +12,10 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('carts', function (Blueprint $table) {
-            $table->decimal('cost', 10, 2);
+           if (!Schema::hasColumn('carts', 'cost')) 
+            {
+             $table->decimal('cost', 10, 2)->nullable();
+            }
         });
     }
 
